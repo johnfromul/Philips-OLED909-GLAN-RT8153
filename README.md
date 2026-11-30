@@ -1,5 +1,8 @@
 # Philips OLED909 GLAN RT8153
 
+> **Development and downloads moved.** The rootless app and all Magisk packages are now maintained in [rtl8153-root-rootless-implemetation-PhilipsOLED909](https://github.com/johnfromul/rtl8153-root-rootless-implemetation-PhilipsOLED909). See the [current releases](https://github.com/johnfromul/rtl8153-root-rootless-implemetation-PhilipsOLED909/releases) and [firmware/kernel compatibility table](https://github.com/johnfromul/rtl8153-root-rootless-implemetation-PhilipsOLED909#automatic-loading-after-reboot).
+
+
 **USB Gigabit Ethernet for Philips OLED909 with a Realtek RTL8153 adapter: a root-free VPN app or a native Ethernet driver for rooted TVs.**
 
 This project was developed and tested on a **Philips 65OLED909 running Android 14**. It provides two ways to use USB Ethernet when the TV firmware does not include a working RTL8153 kernel driver. Despite the requested repository name `RT8153`, the supported chipset is **RTL8153**.
