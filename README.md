@@ -9,7 +9,7 @@ This project was developed and tested on a **Philips 65OLED909 running Android 1
 ## Choose a connection method and root requirements
 
 - **Root-free VPN app:** the app and its USB Ethernet connection do not require root. Android USB and VPN approvals are required; optional persistent USB permission setup may require elevated privileges. See [setup](docs/SETUP.md).
-- **Native Ethernet with Magisk:** root and Magisk are required to install and automatically load a kernel driver. Apps then use Android Ethernet without needing root. Versions 1.0.2 and 1.0.3 target different exact firmware/kernel combinations. See [Magisk compatibility, installation and validation](magisk/README.md).
+- **Native Ethernet with Magisk:** root and Magisk are required to install and automatically load a kernel driver. Apps then use Android Ethernet without needing root. Choose the package for your exact firmware and kernel combination. See [Magisk compatibility, installation and validation](magisk/README.md).
 
 ## Native Ethernet with Magisk (root required)
 
@@ -19,11 +19,12 @@ The Magisk module loads the `r8152` kernel driver for the RTL8153 adapter after 
 
 ### Native driver downloads and compatibility
 
-Both releases were tested on a Philips 65OLED909/12 with USB ID `0bda:8153`. Each Magisk package checks the **complete kernel release string** and driver SHA-256 before loading. The firmware number alone is not sufficient to establish compatibility.
+These packages target the Philips TPM231WW firmware listed below and USB adapter `0bda:8153`. Verification status differs by release. Each Magisk package checks the **complete kernel release string** and driver SHA-256 before loading. The firmware number alone is not sufficient to establish compatibility.
 
 | Download | Tested Philips firmware | Exact kernel release | Verification |
 |---|---|---|---|
 | [Magisk 1.0.2](https://github.com/johnfromul/Philips-OLED909-GLAN-RT8153/releases/tag/magisk-v1.0.2) | `TPM231WW_R.201.100.146.220` | `5.15.180-android14-11-00042-g766efc243647-dirty` | Automatic startup after reboot and Wi-Fi fallback tested. |
+| [Magisk 1.0.2b](https://github.com/johnfromul/Philips-OLED909-GLAN-RT8153/releases/tag/magisk-v1.0.2b) | `TPM231WW_R.201.100.228.212` | `5.15.180-android14-11-00090-g9744df7c5889-dirty` | All 125 driver symbol versions match the firmware image. On-device loading and reboot are pending. |
 | [Magisk 1.0.3](https://github.com/johnfromul/Philips-OLED909-GLAN-RT8153/releases/tag/magisk-v1.0.3) | `TPM231WW_R.201.100.228.214` | `5.15.192-android14-11-00092-g9a68f81c71fb-dirty` | Manual driver load and Ethernet tested; automatic startup after reboot **not yet verified**. |
 
 Each release contains a Magisk ZIP, the standalone unmodified Google GKI `r8152.ko` for inspection, and SHA-256 checksums. On 1.0.3, all 125 imported symbol versions matched the TV kernel and its original `mii` module; Android validated Ethernet and the physical link reported 1000 Mb/s full duplex. Link speed is not an application throughput measurement. Both tested drivers reported the optional `rtl_nic/rtl8153a-4.fw` patch missing; the adapter worked without it.

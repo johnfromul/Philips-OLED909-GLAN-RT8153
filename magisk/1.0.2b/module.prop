@@ -1,0 +1,6 @@
+id=rtl8153_native_ethernet
+name=RTL8153 Native Ethernet - Philips OLED909
+version=1.0.2b
+versionCode=10004
+author=johnfromul
+description=Native Ethernet for Philips firmware 201.100.228.212. Requires the exact 5.15.180 kernel build 00090.
